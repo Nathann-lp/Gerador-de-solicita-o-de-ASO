@@ -5,6 +5,8 @@
   <title>Solicitação de ASO</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
   <div class="card">
@@ -44,6 +46,41 @@
 
     <button onclick="gerarASO()">Gerar PDF</button>
     <button onclick="limparCampos()">Limpar</button>
+  </div>
+
+  <div class="card card-lote">
+    <h2>Geração em Lote</h2>
+
+    <div class="lote-actions">
+      <button type="button" onclick="adicionarLinhaLote()">+ Adicionar Funcionário</button>
+      <label for="arquivo_lote" class="btn-file">Importar Planilha (.csv/.xlsx)</label>
+      <input type="file" id="arquivo_lote" accept=".csv,.xlsx,.xls" onchange="importarPlanilha(event)">
+    </div>
+
+    <p class="dica-lote">
+      Planilha aceita as colunas (nessa ordem ou com esses cabeçalhos):
+      <code>tipo_exame, empregador, tipo_identificacao, identificacao, empregado, cpf, funcao</code>
+    </p>
+
+    <div class="tabela-wrapper">
+      <table id="tabela_lote">
+        <thead>
+          <tr>
+            <th>Tipo Exame</th>
+            <th>Empregador</th>
+            <th>Tipo Ident.</th>
+            <th>Identificação</th>
+            <th>Empregado</th>
+            <th>CPF</th>
+            <th>Função</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="corpo_tabela_lote"></tbody>
+      </table>
+    </div>
+
+    <button type="button" onclick="gerarLote()">Gerar PDFs em Lote (.zip)</button>
   </div>
 
   <script src="script.js"></script>

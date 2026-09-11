@@ -9,7 +9,9 @@ body {
   background: #eef1f4;
   color: #2b2b2b;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
 .card {
@@ -19,6 +21,10 @@ body {
   padding: 32px 28px;
   border-radius: 12px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-lote {
+  max-width: 900px;
 }
 
 h2 {
@@ -69,12 +75,14 @@ button {
   transition: background 0.15s ease;
 }
 
-button[onclick="gerarASO()"] {
+button[onclick="gerarASO()"],
+button[onclick="gerarLote()"] {
   background: #4CAF50;
   color: white;
 }
 
-button[onclick="gerarASO()"]:hover {
+button[onclick="gerarASO()"]:hover,
+button[onclick="gerarLote()"]:hover {
   background: #45a049;
 }
 
@@ -87,4 +95,105 @@ button[onclick="limparCampos()"] {
 
 button[onclick="limparCampos()"]:hover {
   background: #e5e7eb;
+}
+
+/* --- Seção de Lote --- */
+
+.lote-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.lote-actions button[onclick="adicionarLinhaLote()"] {
+  width: auto;
+  margin-top: 0;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+}
+
+.lote-actions button[onclick="adicionarLinhaLote()"]:hover {
+  background: #1d4ed8;
+}
+
+.btn-file {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.btn-file:hover {
+  background: #e5e7eb;
+}
+
+#arquivo_lote {
+  display: none;
+}
+
+.dica-lote {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.dica-lote code {
+  background: #f3f4f6;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+#tabela_lote {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 760px;
+}
+
+#tabela_lote th,
+#tabela_lote td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+#tabela_lote th {
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#tabela_lote input,
+#tabela_lote select {
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  min-width: 110px;
+}
+
+#tabela_lote .btn-remover {
+  width: auto;
+  margin: 0;
+  padding: 6px 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.8rem;
+}
+
+#tabela_lote .btn-remover:hover {
+  background: #fecaca;
 }
